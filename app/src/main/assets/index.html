@@ -3739,6 +3739,20 @@
           } catch (_) {}
         }
 
+        // Native Android media controls: route Now Bar / notification actions back into the WebView player.
+        window.handleNativeMediaAction = function(action) {
+          try {
+            if (action === 'play') audioEngine.play();
+            else if (action === 'pause') audioEngine.pause();
+            else if (action === 'next') nextTrack();
+            else if (action === 'prev') prevTrack();
+            else if (action.startsWith('seek:')) audioEngine.seek(Number(action.slice(5)) || 0);
+            syncPlayIcons();
+            syncMediaSessionAndNowBar(true);
+            persistState(true);
+          } catch (_) {}
+        };
+
         const weatherEngine = new WeatherEngine(dom.weatherCanvas);
         const liquidWaveProgress = new LiquidWaveProgressBar(
           dom.waveProgressContainer,
