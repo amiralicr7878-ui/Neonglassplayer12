@@ -1,0 +1,1 @@
+APK builds are automated with GitHub Actions. See `.github/workflows/build-apk.yml`.
